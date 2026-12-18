@@ -1,0 +1,19 @@
+services:
+  cf-mailflare:
+    image: ghcr.io/coworkinc/mailflare:latest
+    container_name: cf-mailflare
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATA_DIR: /data
+      PORT: 3000
+      SMTP_INBOUND_PORT: ${SMTP_INBOUND_PORT:-0}
+      APP_URL: ${APP_URL:-http://truenas.local:3000}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      DATABASE_URL: ${DATABASE_URL:-}
+      SMTP_URL: ${SMTP_URL:-}
+      CF_ACCOUNT_ID: ${CF_ACCOUNT_ID:-}
+      CF_TOKEN: ${CF_TOKEN:-}
+    volumes:
+      - ${APPDATA:-/mnt/tank/apps/cf-mailflare}:/data

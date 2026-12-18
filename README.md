@@ -28,6 +28,36 @@ Part of the self-hosted collection:
 | [anisette-v3-server](apps/anisette-v3-server/README.md) | `dadoum/anisette-v3-server:latest` | 6969/tcp | No auth; LAN/VPN only |
 | [codex-as-api](apps/codex-as-api/README.md) | `ghcr.io/hongkongkiwi-ai-lab/codex-as-api:latest` | 18080/tcp | Set `CODEX_AS_API_ADMIN_KEY`; device-code login |
 | [gemini-web2api](apps/gemini-web2api/README.md) | `ghcr.io/hongkongkiwi-ai-lab/gemini-web2api-go:latest` | 8083/tcp | Set `ADMIN_TOKEN`; admin panel at `/admin` |
+| [cf-openwarp](apps/cf-openwarp/README.md) | `ghcr.io/hongkongkiwi-cloudflare/cf-openwarp:latest` | 8080/tcp | Set `OPENWARP_MASTER_KEY`; back it up with `/data` |
+| [cf-mailflare](apps/cf-mailflare/README.md) | `ghcr.io/coworkinc/mailflare:latest` | 3000/tcp (25 optional) | Set `APP_URL`; configure SMTP/relay |
+| [cf-rustrak](apps/cf-rustrak/README.md) | `rustrak/rustrak-server:latest` | 8080/tcp | Set `SESSION_SECRET_KEY` and `PUBLIC_URL` |
+
+## Apple Container (macOS 26+)
+
+Every catalog app has an Apple Container recipe. From this repository:
+
+```sh
+chmod +x apple-container.sh
+./apple-container.sh gemini-web2api
+```
+
+The script pulls the `linux/arm64` image, maps the same default ports, uses
+`./data/<app>` for persistent data (`APPDATA` overrides the root), and creates
+the container with the app's default environment. Set app-specific variables
+first, for example:
+
+```sh
+ADMIN_TOKEN=... ./apple-container.sh gemini-web2api
+SESSION_SECRET_KEY=$(openssl rand -hex 32) ./apple-container.sh cf-rustrak
+OPENWARP_MASTER_KEY=$(openssl rand -base64 32) ./apple-container.sh cf-openwarp
+```
+
+`cliproxyapi`, `rustpbx` and `turn` need their config file created first; the
+script prints the expected path and exits instead of starting a broken app.
+Apple Container has no Compose implementation, so multi-service upstream apps
+(`rustdesk-server` runs two containers; `rustpbx` uses host networking in
+Compose) are represented by the closest single-host recipe and may need port or
+config adjustments for your environment.
 
 ## Installing on TrueNAS SCALE
 
@@ -52,6 +82,8 @@ pool/dataset path.
 - **Our daemons** (`authmonkey`, `whatsapp-bridge`, `wechat-bridge`) are built
   from the source repositories and pushed to GHCR by `.github/workflows/docker.yml`
   on each repo via [`ci-workflows`](https://github.com/hongkongkiwi-selfhosted/ci-workflows).
+  Their CI now publishes both `linux/amd64` and `linux/arm64`, so Apple Container
+  can pull them directly.
 - **AI-lab servers** (`codex-as-api`, `gemini-web2api`) use images built from
   the [`hongkongkiwi-ai-lab`](https://github.com/hongkongkiwi-ai-lab) repositories.
 - **Upstream projects** (`cliproxyapi`, `rustdesk-server`, `rustpbx`, `turn`,

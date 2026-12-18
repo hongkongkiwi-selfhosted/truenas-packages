@@ -1,0 +1,15 @@
+services:
+  cf-rustrak:
+    image: rustrak/rustrak-server:latest
+    container_name: cf-rustrak
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SESSION_SECRET_KEY: ${SESSION_SECRET_KEY:-change-me-in-production}
+      CREATE_SUPERUSER: ${CREATE_SUPERUSER:-}
+      PUBLIC_URL: ${PUBLIC_URL:-http://truenas.local:8080}
+      RUSTRAK_TELEMETRY: ${RUSTRAK_TELEMETRY:-off}
+      RUSTRAK_METRICS: ${RUSTRAK_METRICS:-off}
+    volumes:
+      - ${APPDATA:-/mnt/tank/apps/cf-rustrak}:/data

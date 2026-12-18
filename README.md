@@ -58,6 +58,11 @@ pool/dataset path.
   `anisette-v3-server`) use the upstream project's official image with the
   OPNsense packaging repo kept as the documentation/package reference.
 
+Newly published GHCR packages default to private in GitHub; if a pull fails
+with `unauthorized`, open the package settings in the owning org
+(`hongkongkiwi-selfhosted` or `hongkongkiwi-ai-lab`) and change visibility to
+**public** once.
+
 Not in this catalog: `opnsense-os-smartone-aon-bridge` (private repository) and
 `opnsense-os-unifi-frontend` (an OPNsense GUI frontend for an existing UniFi
 controller; only its standalone MCP/core binaries are potentially useful).

@@ -1,0 +1,9 @@
+services:
+  anisette-v3-server:
+    image: dadoum/anisette-v3-server:latest
+    container_name: anisette-v3-server
+    restart: unless-stopped
+    ports:
+      - "6969:6969"
+    volumes:
+      - ${APPDATA:-/mnt/tank/apps/anisette-v3-server}:/home/Alcoholic/.config/anisette-v3/lib

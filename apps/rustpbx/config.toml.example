@@ -1,0 +1,14 @@
+http_addr = "0.0.0.0:8080"
+database_url = "sqlite:///app/data/rustpbx.sqlite3"
+
+[proxy]
+addr = "0.0.0.0"
+udp_port = 5060
+modules = ["auth", "registrar", "call"]
+
+[[proxy.user_backends]]
+type = "memory"
+users = [{ username = "1001", password = "CHANGE_ME" }]
+
+[console]
+base_path = "/console"

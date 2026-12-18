@@ -1,0 +1,15 @@
+services:
+  cliproxyapi:
+    image: eceasy/cli-proxy-api:v8.1.31
+    container_name: cliproxyapi
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+    ports:
+      - "8317:8317"
+      - "8085:8085"
+    volumes:
+      - ${APPDATA:-/mnt/tank/apps/cliproxyapi}/config.yaml:/CLIProxyAPI/config.yaml
+      - ${APPDATA:-/mnt/tank/apps/cliproxyapi}/auths:/root/.cli-proxy-api
+      - ${APPDATA:-/mnt/tank/apps/cliproxyapi}/logs:/CLIProxyAPI/logs
+      - ${APPDATA:-/mnt/tank/apps/cliproxyapi}/plugins:/CLIProxyAPI/plugins

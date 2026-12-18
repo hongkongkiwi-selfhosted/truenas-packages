@@ -1,0 +1,13 @@
+services:
+  whatsapp-bridge:
+    image: ghcr.io/hongkongkiwi-selfhosted/opnsense-os-whatsapp-bridge:latest
+    container_name: whatsapp-bridge
+    restart: unless-stopped
+    ports:
+      - "9510:9510"
+    environment:
+      WHATSAPP_LISTEN: 0.0.0.0:9510
+      WHATSAPP_DATA_DIR: /var/lib/whatsapp-bridge
+      WHATSAPP_DEVICE_NAME: ${WHATSAPP_DEVICE_NAME:-TrueNAS Bridge}
+    volumes:
+      - ${APPDATA:-/mnt/tank/apps/whatsapp-bridge}:/var/lib/whatsapp-bridge

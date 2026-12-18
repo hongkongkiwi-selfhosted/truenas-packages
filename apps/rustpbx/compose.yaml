@@ -1,0 +1,10 @@
+services:
+  rustpbx:
+    image: ghcr.io/restsend/rustpbx:latest
+    container_name: rustpbx
+    restart: unless-stopped
+    network_mode: host
+    command: ["--conf", "/app/config.toml"]
+    volumes:
+      - ${APPDATA:-/mnt/tank/apps/rustpbx}/config.toml:/app/config.toml:ro
+      - ${APPDATA:-/mnt/tank/apps/rustpbx}/data:/app/data

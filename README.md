@@ -1,0 +1,69 @@
+# truenas-packages
+
+TrueNAS SCALE package catalog for
+[`hongkongkiwi-selfhosted`](https://github.com/hongkongkiwi-selfhosted).
+
+Each app under `apps/` is a ready-to-paste Docker Compose definition plus
+notes. Every entry in [`manifest.json`](manifest.json) has a matching
+`apps/<id>/compose.yaml` and `apps/<id>/README.md`.
+
+Part of the self-hosted collection:
+
+- [Organization profile](https://github.com/hongkongkiwi-selfhosted)
+- [opnsense-packages](https://github.com/hongkongkiwi-selfhosted/opnsense-packages) — FreeBSD `.pkg` repository for OPNsense plugins
+- [ci-workflows](https://github.com/hongkongkiwi-selfhosted/ci-workflows) — reusable GitHub Actions
+- [opnsense-plugin-template](https://github.com/hongkongkiwi-selfhosted/opnsense-plugin-template) — plugin scaffold
+
+## Apps
+
+| App | Image | Default ports | Notes |
+| --- | --- | --- | --- |
+| [authmonkey](apps/authmonkey/README.md) | `ghcr.io/hongkongkiwi-selfhosted/opnsense-os-authmonkey:latest` | 7272/tcp | Set `AUTHMONKEY_PUBLIC_URL` (and optionally `authmonkey.toml`) |
+| [whatsapp-bridge](apps/whatsapp-bridge/README.md) | `ghcr.io/hongkongkiwi-selfhosted/opnsense-os-whatsapp-bridge:latest` | 9510/tcp | Link device via QR on the web UI |
+| [wechat-bridge](apps/wechat-bridge/README.md) | `ghcr.io/hongkongkiwi-selfhosted/opnsense-os-wechat-bridge:latest` | 9511/tcp | QR login via web UI / API |
+| [cliproxyapi](apps/cliproxyapi/README.md) | `eceasy/cli-proxy-api:v8.1.31` | 8317/tcp, 8085/tcp | Create `config.yaml` first |
+| [rustdesk-server](apps/rustdesk-server/README.md) | `rustdesk/rustdesk-server:1.1.16` | 21115-21119/tcp, 21116/udp | Runs `hbbs` + `hbbr`; set relay host |
+| [rustpbx](apps/rustpbx/README.md) | `ghcr.io/restsend/rustpbx:latest` | host network (8080/tcp, 5060, RTP) | Copy `config.toml.example` and edit |
+| [turn](apps/turn/README.md) | `coturn/coturn:latest` | 3478/tcp+udp, 5349/tcp+udp, 49160-49200/udp | Copy `turnserver.conf.example` and edit |
+| [anisette-v3-server](apps/anisette-v3-server/README.md) | `dadoum/anisette-v3-server:latest` | 6969/tcp | No auth; LAN/VPN only |
+
+## Installing on TrueNAS SCALE
+
+TrueNAS SCALE runs Linux containers. TrueNAS CORE (FreeBSD) is legacy and is
+not targeted by this catalog.
+
+1. Create a dataset or directories for app data, for example
+   `/mnt/tank/apps/<app-id>` (replace `tank` with your pool).
+2. For apps that need a config file, create it first (`apps/<id>/README.md`
+   lists the exact path and example).
+3. Open **Apps** in TrueNAS SCALE and install a **Custom App** using the
+   compose file from `apps/<id>/compose.yaml`.
+4. Adjust `${APPDATA:-/mnt/tank/apps/<app-id>}` fallbacks and environment
+   variables in the YAML to match your pool and hostnames.
+
+The compose files use `${APPDATA:-/mnt/tank/apps/<id>}` so a default `tank`
+pool works out of the box; change the fallback (or set `APPDATA`) to your own
+pool/dataset path.
+
+## Images
+
+- **Our daemons** (`authmonkey`, `whatsapp-bridge`, `wechat-bridge`) are built
+  from the source repositories and pushed to GHCR by `.github/workflows/docker.yml`
+  on each repo via [`ci-workflows`](https://github.com/hongkongkiwi-selfhosted/ci-workflows).
+- **Upstream projects** (`cliproxyapi`, `rustdesk-server`, `rustpbx`, `turn`,
+  `anisette-v3-server`) use the upstream project's official image with the
+  OPNsense packaging repo kept as the documentation/package reference.
+
+Not in this catalog: `opnsense-os-smartone-aon-bridge` (private repository) and
+`opnsense-os-unifi-frontend` (an OPNsense GUI frontend for an existing UniFi
+controller; only its standalone MCP/core binaries are potentially useful).
+
+## Validation
+
+`.github/workflows/validate.yml` checks `manifest.json`, ensures every app has
+a compose file and README, and runs `docker compose config` on every compose
+file.
+
+## License
+
+BSD-2-Clause. See [LICENSE](LICENSE).

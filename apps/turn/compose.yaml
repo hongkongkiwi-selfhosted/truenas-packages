@@ -1,0 +1,14 @@
+services:
+  turn:
+    image: coturn/coturn:latest
+    container_name: turn
+    restart: unless-stopped
+    command: ["-c", "/etc/turnserver.conf"]
+    ports:
+      - "3478:3478"
+      - "3478:3478/udp"
+      - "5349:5349"
+      - "5349:5349/udp"
+      - "49160-49200:49160-49200/udp"
+    volumes:
+      - ${APPDATA:-/mnt/tank/apps/turn}/turnserver.conf:/etc/turnserver.conf:ro

@@ -1,0 +1,31 @@
+name: Validate catalog
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate manifest and app layout
+        run: |
+          jq -e '.apps | type == "array" and length > 0' manifest.json >/dev/null
+          for id in $(jq -r '.apps[].id' manifest.json); do
+            test -f "apps/$id/compose.yaml" || { echo "missing apps/$id/compose.yaml"; exit 1; }
+            test -f "apps/$id/README.md" || { echo "missing apps/$id/README.md"; exit 1; }
+          done
+          echo "manifest and app layout OK"
+      - name: Validate compose files
+        run: |
+          for id in $(jq -r '.apps[].id' manifest.json); do
+            echo "==> apps/$id/compose.yaml"
+            docker compose -f "apps/$id/compose.yaml" config -q
+          done

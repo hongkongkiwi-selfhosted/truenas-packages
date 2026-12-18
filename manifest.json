@@ -1,0 +1,74 @@
+{
+  "$comment": "hongkongkiwi-selfhosted TrueNAS SCALE catalog. Each app is a Docker Compose definition under apps/<id>/compose.yaml. Images are either built from our own daemon repositories (GHCR) or the upstream project's official image. Add an entry here and a matching compose file when packaging a new app.",
+  "apps": [
+    {
+      "id": "authmonkey",
+      "name": "AuthMonkey",
+      "category": "identity",
+      "image": "ghcr.io/hongkongkiwi-selfhosted/opnsense-os-authmonkey:latest",
+      "package_repo": "opnsense-os-authmonkey",
+      "description": "Self-hosted Rust identity provider: forward-auth SSO, OAuth 2.1/OIDC server for MCP, self-service portal"
+    },
+    {
+      "id": "whatsapp-bridge",
+      "name": "WhatsApp Bridge",
+      "category": "communications",
+      "image": "ghcr.io/hongkongkiwi-selfhosted/opnsense-os-whatsapp-bridge:latest",
+      "package_repo": "opnsense-os-whatsapp-bridge",
+      "description": "Always-on WhatsApp bridge with QR/pairing UI, REST + SSE API, webhooks and MCP"
+    },
+    {
+      "id": "wechat-bridge",
+      "name": "WeChat Bridge",
+      "category": "communications",
+      "image": "ghcr.io/hongkongkiwi-selfhosted/opnsense-os-wechat-bridge:latest",
+      "package_repo": "opnsense-os-wechat-bridge",
+      "description": "Always-on WeChat iLink bridge with QR login, REST + SSE API, webhooks and MCP"
+    },
+    {
+      "id": "cliproxyapi",
+      "name": "CLIProxyAPI",
+      "category": "ai-gateway",
+      "image": "eceasy/cli-proxy-api:v8.1.31",
+      "package_repo": "opnsense-os-cliproxyapi",
+      "upstream": "router-for-me/CLIProxyAPI",
+      "description": "AI API gateway exposing OpenAI-compatible endpoints in front of CLI/OAuth providers"
+    },
+    {
+      "id": "rustdesk-server",
+      "name": "RustDesk Server",
+      "category": "remote-desktop",
+      "image": "rustdesk/rustdesk-server:1.1.16",
+      "package_repo": "opnsense-os-rustdesk-server",
+      "upstream": "rustdesk/rustdesk-server",
+      "description": "RustDesk ID/rendezvous (hbbs) and relay (hbbr) server"
+    },
+    {
+      "id": "rustpbx",
+      "name": "RustPBX",
+      "category": "telephony",
+      "image": "ghcr.io/restsend/rustpbx:latest",
+      "package_repo": "opnsense-os-rustpbx",
+      "upstream": "restsend/rustpbx",
+      "description": "SIP PBX, registrar and WebRTC gateway written in Rust"
+    },
+    {
+      "id": "turn",
+      "name": "STUN/TURN",
+      "category": "webrtc",
+      "image": "coturn/coturn:latest",
+      "package_repo": "opnsense-os-turn",
+      "upstream": "coturn/coturn",
+      "description": "Authenticated STUN/TURN relay for WebRTC signalling (coturn engine)"
+    },
+    {
+      "id": "anisette-v3-server",
+      "name": "Anisette v3 Server",
+      "category": "apple-services",
+      "image": "dadoum/anisette-v3-server:latest",
+      "package_repo": "opnsense-os-anisette-v3-server",
+      "upstream": "Dadoum/anisette-v3-server",
+      "description": "Anisette v3 server for SideStore, LiveContainer and AltServer"
+    }
+  ]
+}

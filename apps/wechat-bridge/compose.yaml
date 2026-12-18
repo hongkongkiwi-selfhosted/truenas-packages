@@ -1,0 +1,12 @@
+services:
+  wechat-bridge:
+    image: ghcr.io/hongkongkiwi-selfhosted/opnsense-os-wechat-bridge:latest
+    container_name: wechat-bridge
+    restart: unless-stopped
+    ports:
+      - "9511:9511"
+    environment:
+      WECHAT_LISTEN: 0.0.0.0:9511
+      WECHAT_DATA_DIR: /var/lib/wechat-bridge
+    volumes:
+      - ${APPDATA:-/mnt/tank/apps/wechat-bridge}:/var/lib/wechat-bridge

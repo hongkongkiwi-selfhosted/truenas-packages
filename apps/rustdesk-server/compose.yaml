@@ -1,0 +1,26 @@
+services:
+  hbbs:
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: rustdesk-hbbs
+    command: hbbs -r ${RUSTDESK_RELAY_HOST:-truenas.local}:21117
+    restart: unless-stopped
+    ports:
+      - "21115:21115"
+      - "21116:21116"
+      - "21116:21116/udp"
+      - "21118:21118"
+    volumes:
+      - ${APPDATA:-/mnt/tank/apps/rustdesk-server}:/root
+    depends_on:
+      - hbbr
+
+  hbbr:
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: rustdesk-hbbr
+    command: hbbr
+    restart: unless-stopped
+    ports:
+      - "21117:21117"
+      - "21119:21119"
+    volumes:
+      - ${APPDATA:-/mnt/tank/apps/rustdesk-server}:/root

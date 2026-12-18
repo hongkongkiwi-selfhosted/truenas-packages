@@ -1,0 +1,15 @@
+services:
+  codex-as-api:
+    image: ghcr.io/hongkongkiwi-ai-lab/codex-as-api:latest
+    container_name: codex-as-api
+    restart: unless-stopped
+    ports:
+      - "18080:18080"
+    environment:
+      CODEX_AS_API_HOST: 0.0.0.0
+      CODEX_AS_API_PORT: 18080
+      CODEX_AS_API_HOME: /data
+      CODEX_AS_API_ADMIN_KEY: ${CODEX_AS_API_ADMIN_KEY:-}
+      CODEX_AS_API_MODEL: ${CODEX_AS_API_MODEL:-}
+    volumes:
+      - ${APPDATA:-/mnt/tank/apps/codex-as-api}:/data

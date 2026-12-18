@@ -1,0 +1,12 @@
+services:
+  gemini-web2api:
+    image: ghcr.io/hongkongkiwi-ai-lab/gemini-web2api-go:latest
+    container_name: gemini-web2api
+    restart: unless-stopped
+    ports:
+      - "8083:8083"
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-change-me-in-production}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - ${APPDATA:-/mnt/tank/apps/gemini-web2api}:/data

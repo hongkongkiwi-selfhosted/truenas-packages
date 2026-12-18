@@ -69,6 +69,24 @@
       "package_repo": "opnsense-os-anisette-v3-server",
       "upstream": "Dadoum/anisette-v3-server",
       "description": "Anisette v3 server for SideStore, LiveContainer and AltServer"
+    },
+    {
+      "id": "codex-as-api",
+      "name": "Codex as API",
+      "category": "ai-gateway",
+      "image": "ghcr.io/hongkongkiwi-ai-lab/codex-as-api:latest",
+      "package_repo": "opnsense-os-codex-as-api",
+      "upstream": "hongkongkiwi-ai-lab/codex-as-api",
+      "description": "ChatGPT/Codex OAuth as an OpenAI and Anthropic compatible API server (Rust)"
+    },
+    {
+      "id": "gemini-web2api",
+      "name": "Gemini Web2API",
+      "category": "ai-gateway",
+      "image": "ghcr.io/hongkongkiwi-ai-lab/gemini-web2api-go:latest",
+      "package_repo": "opnsense-os-gemini-web2api",
+      "upstream": "hongkongkiwi-ai-lab/gemini-web2api-go",
+      "description": "Gemini web to OpenAI-compatible, native Gemini and MCP API server"
     }
   ]
 }

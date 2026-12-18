@@ -26,6 +26,8 @@ Part of the self-hosted collection:
 | [rustpbx](apps/rustpbx/README.md) | `ghcr.io/restsend/rustpbx:latest` | host network (8080/tcp, 5060, RTP) | Copy `config.toml.example` and edit |
 | [turn](apps/turn/README.md) | `coturn/coturn:latest` | 3478/tcp+udp, 5349/tcp+udp, 49160-49200/udp | Copy `turnserver.conf.example` and edit |
 | [anisette-v3-server](apps/anisette-v3-server/README.md) | `dadoum/anisette-v3-server:latest` | 6969/tcp | No auth; LAN/VPN only |
+| [codex-as-api](apps/codex-as-api/README.md) | `ghcr.io/hongkongkiwi-ai-lab/codex-as-api:latest` | 18080/tcp | Set `CODEX_AS_API_ADMIN_KEY`; device-code login |
+| [gemini-web2api](apps/gemini-web2api/README.md) | `ghcr.io/hongkongkiwi-ai-lab/gemini-web2api-go:latest` | 8083/tcp | Set `ADMIN_TOKEN`; admin panel at `/admin` |
 
 ## Installing on TrueNAS SCALE
 
@@ -50,6 +52,8 @@ pool/dataset path.
 - **Our daemons** (`authmonkey`, `whatsapp-bridge`, `wechat-bridge`) are built
   from the source repositories and pushed to GHCR by `.github/workflows/docker.yml`
   on each repo via [`ci-workflows`](https://github.com/hongkongkiwi-selfhosted/ci-workflows).
+- **AI-lab servers** (`codex-as-api`, `gemini-web2api`) use images built from
+  the [`hongkongkiwi-ai-lab`](https://github.com/hongkongkiwi-ai-lab) repositories.
 - **Upstream projects** (`cliproxyapi`, `rustdesk-server`, `rustpbx`, `turn`,
   `anisette-v3-server`) use the upstream project's official image with the
   OPNsense packaging repo kept as the documentation/package reference.

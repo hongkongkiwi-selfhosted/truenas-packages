@@ -28,8 +28,8 @@ Part of the self-hosted collection:
 | [anisette-v3-server](apps/anisette-v3-server/README.md) | `dadoum/anisette-v3-server:latest` | 6969/tcp | No auth; LAN/VPN only |
 | [codex-as-api](apps/codex-as-api/README.md) | `ghcr.io/hongkongkiwi-ai-lab/codex-as-api:latest` | 18080/tcp | Set `CODEX_AS_API_ADMIN_KEY`; device-code login |
 | [gemini-web2api](apps/gemini-web2api/README.md) | `ghcr.io/hongkongkiwi-ai-lab/gemini-web2api-go:latest` | 8083/tcp | Set `ADMIN_TOKEN`; admin panel at `/admin` |
+| [smartone-aon-bridge](apps/smartone-aon-bridge/README.md) | `ghcr.io/hongkongkiwi-selfhosted/opnsense-os-smartone-aon-bridge:latest` | 8765/tcp optional (MCP) | Mount `config.xml`; log in with CLI |
 | [cf-openwarp](apps/cf-openwarp/README.md) | `ghcr.io/hongkongkiwi-cloudflare/cf-openwarp:latest` | 8080/tcp | Set `OPENWARP_MASTER_KEY`; back it up with `/data` |
-| [cf-mailflare](apps/cf-mailflare/README.md) | `ghcr.io/coworkinc/mailflare:latest` | 3000/tcp (25 optional) | Set `APP_URL`; configure SMTP/relay |
 | [cf-rustrak](apps/cf-rustrak/README.md) | `rustrak/rustrak-server:latest` | 8080/tcp | Set `SESSION_SECRET_KEY` and `PUBLIC_URL` |
 
 ## Apple Container (macOS 26+)
@@ -99,11 +99,10 @@ Not in this catalog:
 
 - **OPNsense-native plugins** that manage FreeBSD PF/configd or router-only
   subsystems cannot run as generic Linux containers: `opnsense-os-stealth-tunnels`,
-  `opnsense-os-proxycheap`, `opnsense-os-routerchat`, `opnsense-os-huawei-fibre-modem`
-  and `opnsense-os-smartone-aon-bridge` (also a private repository).
+  `opnsense-os-proxycheap`, `opnsense-os-routerchat`, `opnsense-os-huawei-fibre-modem`.
 - `opnsense-os-unifi-frontend` is an OPNsense GUI frontend for an existing UniFi
   controller; only its standalone MCP/core binaries are potentially useful.
-- **Cloudflare Workers-only** apps (`cf-secretemailalias`, `cf-itsaplan`,
+- **Cloudflare-native** apps stay on Cloudflare: `cf-mailflare` uses Workers + Email Routing/D1/R2 (upstream Dockerfile is only an optional self-host path), while `cf-secretemailalias`, `cf-itsaplan`,
   `cf-donetick`, `cf-pulumi-flare`, `cf-terraform-flare`, `cf-hongkong-environment`,
   `cf-osv-mcp`, `cf-pr-reviewer`, `cf-slapdrop`, `cf-nodewarden`,
   `cf-ip-security-analyzer`) stay on Workers. `cf-meet-bot` has a Cloudflare

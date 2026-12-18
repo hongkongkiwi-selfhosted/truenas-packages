@@ -98,15 +98,6 @@
       "description": "Self-hosted secrets manager with encrypted vaults, provider sync and a native Rust server"
     },
     {
-      "id": "cf-mailflare",
-      "name": "Mailflare",
-      "category": "email",
-      "image": "ghcr.io/coworkinc/mailflare:latest",
-      "package_repo": "cf-mailflare",
-      "upstream": "hongkongkiwi-cloudflare/cf-mailflare",
-      "description": "Self-hosted mail, calendar, Drive, booking and AI workspace in one container"
-    },
-    {
       "id": "cf-rustrak",
       "name": "Rustrak",
       "category": "observability",
@@ -114,6 +105,15 @@
       "package_repo": "cf-rustrak",
       "upstream": "hongkongkiwi-cloudflare/cf-rustrak",
       "description": "Sentry-compatible error tracking, performance, logs and agent traces"
+    },
+    {
+      "id": "smartone-aon-bridge",
+      "name": "SmarTone AON Bridge",
+      "category": "communications",
+      "image": "ghcr.io/hongkongkiwi-selfhosted/opnsense-os-smartone-aon-bridge:latest",
+      "package_repo": "opnsense-os-smartone-aon-bridge",
+      "upstream": "hongkongkiwi-selfhosted/opnsense-os-smartone-aon-bridge",
+      "description": "SmarTone Add-on Numbers SMS-to-chat bridge with multi-account polling, replies and optional MCP"
     }
   ]
 }

@@ -6,8 +6,15 @@ set -euo pipefail
 
 app="${1:-}"
 case "$app" in
-  authmonkey|whatsapp-bridge|wechat-bridge|cliproxyapi|rustdesk-server|rustpbx|turn|anisette-v3-server|codex-as-api|gemini-web2api|cf-openwarp|cf-mailflare|cf-rustrak) ;;
-  *) echo "usage: $0 <authmonkey|whatsapp-bridge|wechat-bridge|cliproxyapi|rustdesk-server|rustpbx|turn|anisette-v3-server|codex-as-api|gemini-web2api|cf-openwarp|cf-mailflare|cf-rustrak>" >&2; exit 2 ;;
+  authmonkey|whatsapp-bridge|wechat-bridge|cliproxyapi|rustdesk-server|rustpbx|turn|anisette-v3-server|codex-as-api|gemini-web2api|cf-openwarp|cf-rustrak|smartone-aon-bridge) ;;
+  *) echo "usage: $0 <authmonkey|whatsapp-bridge|wechat-bridge|cliproxyapi|rustdesk-server|rustpbx|turn|anisette-v3-server|codex-as-api|gemini-web2api|cf-openwarp|cf-rustrak|smartone-aon-bridge>" >&2; exit 2 ;;
+  smartone-aon-bridge)
+    img=ghcr.io/hongkongkiwi-selfhosted/opnsense-os-smartone-aon-bridge:latest
+    [ -f "$data/config.xml" ] || { echo "copy config.example.xml to $data/config.xml and edit it first" >&2; exit 1; }
+    mkdir -p "$data/state"
+    pull "$img"; run smartone-aon-bridge -p 8765:8765 \
+      -v "$data/config.xml:/conf/config.xml:ro" \
+      -v "$data/state:/var/db/smartone-aon" "$img" serve --config /conf/config.xml ;;
 esac
 command -v container >/dev/null || { echo "Apple Container CLI not found (macOS 26+)" >&2; exit 1; }
 arch="${APPLE_ARCH:-arm64}"
@@ -91,14 +98,6 @@ case "$app" in
       -e OPENWARP_ENV=production -e OPENWARP_MASTER_KEY="$OPENWARP_MASTER_KEY" \
       -e OPENWARP_PUBLIC_URL="${OPENWARP_PUBLIC_URL:-http://localhost:8080}" \
       -v "$data:/data" "$img" ;;
-  cf-mailflare)
-    img=ghcr.io/coworkinc/mailflare:latest
-    pull "$img"
-    args=(-p 3000:3000 -e DATA_DIR=/data -e PORT=3000 -e "SMTP_INBOUND_PORT=${SMTP_INBOUND_PORT:-0}"
-      -e "APP_URL=${APP_URL:-http://localhost:3000}" -e "TRUST_PROXY=${TRUST_PROXY:-0}")
-    [ -n "${DATABASE_URL:-}" ] && args+=(-e "DATABASE_URL=$DATABASE_URL")
-    [ -n "${SMTP_URL:-}" ] && args+=(-e "SMTP_URL=$SMTP_URL")
-    run cf-mailflare "${args[@]}" -v "$data:/data" "$img" ;;
   cf-rustrak)
     img=rustrak/rustrak-server:latest
     [ -n "${SESSION_SECRET_KEY:-}" ] || { echo "set SESSION_SECRET_KEY (openssl rand -hex 32)" >&2; exit 1; }

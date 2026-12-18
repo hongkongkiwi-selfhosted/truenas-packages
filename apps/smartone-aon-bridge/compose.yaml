@@ -1,0 +1,11 @@
+services:
+  smartone-aon-bridge:
+    image: ghcr.io/hongkongkiwi-selfhosted/opnsense-os-smartone-aon-bridge:latest
+    container_name: smartone-aon-bridge
+    restart: unless-stopped
+    command: ["serve", "--config", "/conf/config.xml"]
+    ports:
+      - "8765:8765"
+    volumes:
+      - ${APPDATA:-/mnt/tank/apps/smartone-aon-bridge}/config.xml:/conf/config.xml:ro
+      - ${APPDATA:-/mnt/tank/apps/smartone-aon-bridge}/state:/var/db/smartone-aon

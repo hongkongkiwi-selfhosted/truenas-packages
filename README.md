@@ -95,9 +95,19 @@ with `unauthorized`, open the package settings in the owning org
 (`hongkongkiwi-selfhosted` or `hongkongkiwi-ai-lab`) and change visibility to
 **public** once.
 
-Not in this catalog: `opnsense-os-smartone-aon-bridge` (private repository) and
-`opnsense-os-unifi-frontend` (an OPNsense GUI frontend for an existing UniFi
-controller; only its standalone MCP/core binaries are potentially useful).
+Not in this catalog:
+
+- **OPNsense-native plugins** that manage FreeBSD PF/configd or router-only
+  subsystems cannot run as generic Linux containers: `opnsense-os-stealth-tunnels`,
+  `opnsense-os-proxycheap`, `opnsense-os-routerchat`, `opnsense-os-huawei-fibre-modem`
+  and `opnsense-os-smartone-aon-bridge` (also a private repository).
+- `opnsense-os-unifi-frontend` is an OPNsense GUI frontend for an existing UniFi
+  controller; only its standalone MCP/core binaries are potentially useful.
+- **Cloudflare Workers-only** apps (`cf-secretemailalias`, `cf-itsaplan`,
+  `cf-donetick`, `cf-pulumi-flare`, `cf-terraform-flare`, `cf-hongkong-environment`,
+  `cf-osv-mcp`, `cf-pr-reviewer`, `cf-slapdrop`, `cf-nodewarden`,
+  `cf-ip-security-analyzer`) stay on Workers. `cf-meet-bot` has a Cloudflare
+  Container capture worker, not a standalone app image.
 
 ## Validation
 

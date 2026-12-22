@@ -6,15 +6,8 @@ set -euo pipefail
 
 app="${1:-}"
 case "$app" in
-  authmonkey|whatsapp-bridge|wechat-bridge|cliproxyapi|rustdesk-server|rustpbx|turn|anisette-v3-server|codex-as-api|gemini-web2api|cf-openwarp|cf-rustrak|smartone-aon-bridge) ;;
-  *) echo "usage: $0 <authmonkey|whatsapp-bridge|wechat-bridge|cliproxyapi|rustdesk-server|rustpbx|turn|anisette-v3-server|codex-as-api|gemini-web2api|cf-openwarp|cf-rustrak|smartone-aon-bridge>" >&2; exit 2 ;;
-  smartone-aon-bridge)
-    img=ghcr.io/hongkongkiwi-selfhosted/opnsense-os-smartone-aon-bridge:latest
-    [ -f "$data/config.xml" ] || { echo "copy config.example.xml to $data/config.xml and edit it first" >&2; exit 1; }
-    mkdir -p "$data/state"
-    pull "$img"; run smartone-aon-bridge -p 8765:8765 \
-      -v "$data/config.xml:/conf/config.xml:ro" \
-      -v "$data/state:/var/db/smartone-aon" "$img" serve --config /conf/config.xml ;;
+  authmonkey|whatsapp-bridge|wechat-bridge|cliproxyapi|rustdesk-server|rustpbx|turn|anisette-v3-server|codex-as-api|gemini-web2api|cf-openwarp|cf-rustrak|smartone-aon-bridge|mcpmux) ;;
+  *) echo "usage: $0 <authmonkey|whatsapp-bridge|wechat-bridge|cliproxyapi|rustdesk-server|rustpbx|turn|anisette-v3-server|codex-as-api|gemini-web2api|cf-openwarp|cf-rustrak|smartone-aon-bridge|mcpmux>" >&2; exit 2 ;;
 esac
 command -v container >/dev/null || { echo "Apple Container CLI not found (macOS 26+)" >&2; exit 1; }
 arch="${APPLE_ARCH:-arm64}"
@@ -104,6 +97,24 @@ case "$app" in
     pull "$img"; run cf-rustrak -p 8080:8080 \
       -e SESSION_SECRET_KEY="$SESSION_SECRET_KEY" -e PUBLIC_URL="${PUBLIC_URL:-http://localhost:8080}" \
       -e CREATE_SUPERUSER="${CREATE_SUPERUSER:-}" -e RUSTRAK_TELEMETRY=off -e RUSTRAK_METRICS=off \
+      -v "$data:/data" "$img" ;;
+  smartone-aon-bridge)
+    img=ghcr.io/hongkongkiwi-selfhosted/opnsense-os-smartone-aon-bridge:latest
+    [ -f "$data/config.xml" ] || { echo "copy config.example.xml to $data/config.xml and edit it first" >&2; exit 1; }
+    mkdir -p "$data/state"
+    pull "$img"; run smartone-aon-bridge -p 8765:8765 \
+      -v "$data/config.xml:/conf/config.xml:ro" \
+      -v "$data/state:/var/db/smartone-aon" "$img" serve --config /conf/config.xml ;;
+  mcpmux)
+    img=ghcr.io/hongkongkiwi-ai-lab/mcpmux:latest
+    pull "$img"; run mcpmux -p 45818:45818 -p 45820:45820 \
+      -e MCPMUX_DATA_DIR=/data -e MCPMUX_HOST=0.0.0.0 -e MCPMUX_PORT=45818 \
+      -e MCPMUX_KEY_PROVIDER=file \
+      -e MCPMUX_PUBLIC_BASE_URL="${MCPMUX_PUBLIC_BASE_URL:-}" \
+      -e MCPMUX_ADMIN_HOST=0.0.0.0 -e MCPMUX_ADMIN_PORT=45820 \
+      -e MCPMUX_ADMIN_TOKEN="${MCPMUX_ADMIN_TOKEN:-}" \
+      -e MCPMUX_ADMIN_ORIGIN="${MCPMUX_ADMIN_ORIGIN:-http://localhost:45820}" \
+      -e MCPMUX_WEB_CALLBACK="${MCPMUX_WEB_CALLBACK:-0}" \
       -v "$data:/data" "$img" ;;
 esac
 echo "started $app (data: $data). Logs: container logs -f ${app}"

@@ -1,0 +1,28 @@
+services:
+  mcpmux:
+    image: ghcr.io/hongkongkiwi-ai-lab/mcpmux:latest
+    container_name: mcpmux
+    restart: unless-stopped
+    ports:
+      - "45818:45818"
+      - "45820:45820"
+    environment:
+      MCPMUX_DATA_DIR: /data
+      MCPMUX_HOST: 0.0.0.0
+      MCPMUX_PORT: "45818"
+      MCPMUX_KEY_PROVIDER: file
+      MCPMUX_PUBLIC_BASE_URL: "${MCPMUX_PUBLIC_BASE_URL:-}"
+      MCPMUX_ADMIN_HOST: 0.0.0.0
+      MCPMUX_ADMIN_PORT: "45820"
+      MCPMUX_ADMIN_TOKEN: "${MCPMUX_ADMIN_TOKEN:-}"
+      MCPMUX_ADMIN_ORIGIN: "${MCPMUX_ADMIN_ORIGIN:-}"
+      MCPMUX_WEB_CALLBACK: "${MCPMUX_WEB_CALLBACK:-0}"
+      RUST_LOG: "${RUST_LOG:-info}"
+    volumes:
+      - ${APPDATA:-/mnt/tank/apps/mcpmux}:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:45818/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

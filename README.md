@@ -31,6 +31,7 @@ Part of the self-hosted collection:
 | [smartone-aon-bridge](apps/smartone-aon-bridge/README.md) | `ghcr.io/hongkongkiwi-selfhosted/opnsense-os-smartone-aon-bridge:latest` | 8765/tcp optional (MCP) | Mount `config.xml`; log in with CLI |
 | [cf-openwarp](apps/cf-openwarp/README.md) | `ghcr.io/hongkongkiwi-cloudflare/cf-openwarp:latest` | 8080/tcp | Set `OPENWARP_MASTER_KEY`; back it up with `/data` |
 | [cf-rustrak](apps/cf-rustrak/README.md) | `rustrak/rustrak-server:latest` | 8080/tcp | Set `SESSION_SECRET_KEY` and `PUBLIC_URL` |
+| [mcpmux](apps/mcpmux/README.md) | `ghcr.io/hongkongkiwi-ai-lab/mcpmux:latest` | 45818/tcp, 45820/tcp | MCP gateway + optional web console (`MCPMUX_ADMIN_TOKEN`) |
 
 ## Apple Container (macOS 26+)
 
@@ -84,7 +85,7 @@ pool/dataset path.
   on each repo via [`ci-workflows`](https://github.com/hongkongkiwi-selfhosted/ci-workflows).
   Their CI now publishes both `linux/amd64` and `linux/arm64`, so Apple Container
   can pull them directly.
-- **AI-lab servers** (`codex-as-api`, `gemini-web2api`) use images built from
+- **AI-lab servers** (`codex-as-api`, `gemini-web2api`, `mcpmux`) use images built from
   the [`hongkongkiwi-ai-lab`](https://github.com/hongkongkiwi-ai-lab) repositories.
 - **Upstream projects** (`cliproxyapi`, `rustdesk-server`, `rustpbx`, `turn`,
   `anisette-v3-server`) use the upstream project's official image with the

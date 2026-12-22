@@ -114,6 +114,15 @@
       "package_repo": "opnsense-os-smartone-aon-bridge",
       "upstream": "hongkongkiwi-selfhosted/opnsense-os-smartone-aon-bridge",
       "description": "SmarTone Add-on Numbers SMS-to-chat bridge with multi-account polling, replies and optional MCP"
+    },
+    {
+      "id": "mcpmux",
+      "name": "McpMux",
+      "category": "ai-gateway",
+      "image": "ghcr.io/hongkongkiwi-ai-lab/mcpmux:latest",
+      "package_repo": "opnsense-os-mcpmux",
+      "upstream": "hongkongkiwi-ai-lab/mcpmux",
+      "description": "Headless MCP Streamable HTTP gateway with upstream OAuth, spaces, stdio/HTTP servers and web management console"
     }
   ]
 }

@@ -1,11 +1,11 @@
 # AuthMonkey
 
 Self-hosted Rust identity provider from
-[`opnsense-os-authmonkey`](https://github.com/hongkongkiwi-selfhosted/opnsense-os-authmonkey):
+[`authmonkey`](https://github.com/hongkongkiwi-selfhosted/authmonkey):
 forward-auth gate, OAuth 2.1/OIDC server and self-service portal with its own
 SQLite database.
 
-- **Image:** `ghcr.io/hongkongkiwi-selfhosted/opnsense-os-authmonkey:latest`
+- **Image:** `ghcr.io/hongkongkiwi-selfhosted/authmonkey:latest`
 - **Port:** `7272/tcp`
 - **Data:** `${APPDATA:-/mnt/tank/apps/authmonkey}` → `/var/lib/authmonkey`
 

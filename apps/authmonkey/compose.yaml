@@ -1,6 +1,6 @@
 services:
   authmonkey:
-    image: ghcr.io/hongkongkiwi-selfhosted/opnsense-os-authmonkey:latest
+    image: ghcr.io/hongkongkiwi-selfhosted/authmonkey:latest
     container_name: authmonkey
     restart: unless-stopped
     ports:
